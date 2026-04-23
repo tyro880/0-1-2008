@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI训练数据收集平台 - 标注工作区</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="/">AI训练数据收集平台</a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">返回大厅</a>
+                <a href="#" class="nav-link" id="logout-btn">退出登录</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="workspace-header">
+            <h2 id="task-title">加载中...</h2>
+            <div class="task-meta">
+                <span class="price-tag">单价：¥<span id="task-price">0.00</span></span>
+                <span class="status-badge" id="task-status-badge">进行中</span>
+            </div>
+        </div>
+        
+        <div class="workspace-container">
+            <div class="workspace-left">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>题目要求</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="task-description" class="task-description">
+                            加载中...
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="workspace-right">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>标注内容</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="annotation-content">请输入标注结果</label>
+                            <textarea id="annotation-content" rows="12" placeholder="请在此处输入标注内容..."></textarea>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-secondary" id="save-draft-btn">保存草稿</button>
+                            <button type="button" class="btn btn-primary btn-lg" id="submit-btn">提交审核</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+    
+    <input type="hidden" id="task-id" value="">
+    <input type="hidden" id="record-id" value="">
+    
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/workspace.js') }}"></script>
+</body>
+</html>
