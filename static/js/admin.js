@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (result.success) {
             showSuccess('题目发布成功！');
             createTaskForm.reset();
+            loadDashboard();
         } else {
             showError(result.message || '发布失败');
         }
@@ -96,22 +97,27 @@ function renderTaskList(tasks) {
         return;
     }
     
-    container.innerHTML = tasks.map(task => `
+    container.innerHTML = tasks.map(task => {
+        const remaining = task.remaining_count;
+        const isAvailable = remaining > 0;
+        
+        return `
         <div class="task-item">
             <div class="task-item-header">
                 <h4 class="task-item-title">${escapeHtml(task.title)}</h4>
-                <span class="status-badge ${task.status === 'active' ? 'status-available' : 'status-unavailable'}">
-                    ${task.status === 'active' ? '进行中' : '已完成'}
+                <span class="status-badge ${isAvailable ? 'status-available' : 'status-unavailable'}">
+                    ${isAvailable ? '进行中' : '已领完'}
                 </span>
             </div>
             <div class="task-item-meta">
                 <span>单价：${formatCurrency(task.price)}</span>
                 <span>总条数：${task.total_count}</span>
                 <span>已领取：${task.claimed_count}</span>
-                <span>剩余：${task.remaining_count}</span>
+                <span>剩余：${remaining}</span>
             </div>
         </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 async function loadPendingSubmissions() {
@@ -157,8 +163,14 @@ function renderSubmissionList(submissions) {
                 </div>
             </div>
             <div class="review-card-body">
+                ${sub.task_description ? `
                 <div class="review-card-section">
-                    <div class="review-card-section-label">标注内容</div>
+                    <div class="review-card-section-label">题目要求 / 标注规则</div>
+                    <div class="review-card-section-content">${escapeHtml(sub.task_description)}</div>
+                </div>
+                ` : ''}
+                <div class="review-card-section">
+                    <div class="review-card-section-label">标注员提交内容</div>
                     <div class="review-card-section-content">${escapeHtml(sub.annotation_content)}</div>
                 </div>
             </div>

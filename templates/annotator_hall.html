@@ -60,6 +60,19 @@
                         </svg>
                     </div>
                     <div class="stat-info">
+                        <div class="stat-value" id="profile-in-progress">0</div>
+                        <div class="stat-label">进行中</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-purple">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
                         <div class="stat-value" id="profile-pending">0</div>
                         <div class="stat-label">待审核数</div>
                     </div>
@@ -74,6 +87,19 @@
                     <div class="stat-info">
                         <div class="stat-value" id="profile-approved">0</div>
                         <div class="stat-label">已通过数</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-purple">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="profile-rejected">0</div>
+                        <div class="stat-label">已打回数</div>
                     </div>
                 </div>
                 
@@ -95,8 +121,8 @@
                 <div class="card-header">
                     <h3>领取历史</h3>
                 </div>
-                <div class="card-body">
-                    <div id="history-list" class="history-list">
+                <div class="card-body" style="padding: 0;">
+                    <div id="history-list" style="overflow-x: auto;">
                     </div>
                 </div>
             </div>

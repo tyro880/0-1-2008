@@ -503,7 +503,7 @@ body {
 }
 
 .status-in-progress {
-    background: #fef3c7;
+    background: #fed7aa;
     color: #92400e;
 }
 
@@ -513,8 +513,8 @@ body {
 }
 
 .status-pending {
-    background: #fef3c7;
-    color: #92400e;
+    background: #fef9c3;
+    color: #854d0e;
 }
 
 .status-approved {
@@ -765,6 +765,53 @@ body {
 .history-earned {
     font-weight: 600;
     color: var(--success-color);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.data-table th {
+    background: var(--gray-50);
+    font-weight: 600;
+    color: var(--gray-700);
+    white-space: nowrap;
+}
+
+.data-table td {
+    color: var(--gray-800);
+    vertical-align: middle;
+}
+
+.data-table tr:hover td {
+    background: var(--gray-50);
+}
+
+.data-table .empty-row td {
+    text-align: center;
+    padding: 2rem;
+    color: var(--gray-500);
+}
+
+@media (max-width: 768px) {
+    .data-table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .data-table th,
+    .data-table td {
+        white-space: nowrap;
+    }
 }
 
 .workspace-header {

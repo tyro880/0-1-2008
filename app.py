@@ -303,7 +303,7 @@ def admin_pending_submissions():
         
         cursor.execute('''
             SELECT tr.id, tr.user_id, tr.task_id, tr.annotation_content, tr.status, tr.submitted_at,
-                   u.username, t.title as task_title, t.price
+                   u.username, t.title as task_title, t.description as task_description, t.price
             FROM task_records tr
             JOIN users u ON tr.user_id = u.id
             JOIN tasks t ON tr.task_id = t.id
@@ -320,6 +320,7 @@ def admin_pending_submissions():
                 'username': sub['username'],
                 'task_id': sub['task_id'],
                 'task_title': sub['task_title'],
+                'task_description': sub['task_description'],
                 'annotation_content': sub['annotation_content'],
                 'price': sub['price'],
                 'submitted_at': sub['submitted_at']
@@ -586,11 +587,17 @@ def annotator_profile():
         cursor.execute("SELECT COUNT(*) as count FROM task_records WHERE user_id = ?", (user_id,))
         total_claimed = cursor.fetchone()['count']
         
+        cursor.execute("SELECT COUNT(*) as count FROM task_records WHERE user_id = ? AND status = 'in_progress'", (user_id,))
+        in_progress = cursor.fetchone()['count']
+        
         cursor.execute("SELECT COUNT(*) as count FROM task_records WHERE user_id = ? AND status = 'pending'", (user_id,))
         pending = cursor.fetchone()['count']
         
         cursor.execute("SELECT COUNT(*) as count FROM task_records WHERE user_id = ? AND status = 'approved'", (user_id,))
         approved = cursor.fetchone()['count']
+        
+        cursor.execute("SELECT COUNT(*) as count FROM task_records WHERE user_id = ? AND status = 'rejected'", (user_id,))
+        rejected = cursor.fetchone()['count']
         
         cursor.execute("SELECT COALESCE(SUM(amount), 0) as total FROM earnings WHERE user_id = ?", (user_id,))
         total_earnings = cursor.fetchone()['total']
@@ -599,8 +606,10 @@ def annotator_profile():
             'success': True,
             'profile': {
                 'total_claimed': total_claimed,
+                'in_progress': in_progress,
                 'pending': pending,
                 'approved': approved,
+                'rejected': rejected,
                 'total_earnings': round(total_earnings, 2)
             }
         })
